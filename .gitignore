@@ -1,0 +1,6 @@
+Dataset/
+*.h5
+static/uploads/
+__pycache__/
+*.pyc
+.vscode/

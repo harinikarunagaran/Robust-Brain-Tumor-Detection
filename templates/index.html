@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Brain Tumor MRI Detection</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+      <div class="logo">🧠 Brain Tumor Detection</div>
+
+      <div class="header-subtitle">AI-Powered MRI Analysis</div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <main class="container">
+      <section class="hero">
+        <h1>Brain Tumor MRI Detection</h1>
+
+        <p>
+          Upload an MRI scan to classify the brain condition using a ResNet-50
+          deep learning model.
+        </p>
+      </section>
+
+      <!-- ================= UPLOAD CARD ================= -->
+
+      {% if not prediction %}
+
+      <section class="upload-card">
+        <div class="upload-icon">🧠</div>
+
+        <h2>Upload MRI Image</h2>
+
+        <p class="upload-description">
+          Select a brain MRI image in JPG, JPEG or PNG format.
+        </p>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+          <label for="mri_image" class="file-label"> Choose MRI Image </label>
+
+          <input
+            type="file"
+            id="mri_image"
+            name="mri_image"
+            accept=".jpg,.jpeg,.png"
+            required
+          />
+
+          <p id="file-name" class="file-name"></p>
+
+          <button type="submit" class="analyze-btn">🔍 Analyze MRI</button>
+        </form>
+      </section>
+
+      {% endif %}
+
+      <!-- ================= RESULT SECTION ================= -->
+
+      {% if prediction %}
+
+      <section class="result-section">
+        <div class="result-header">
+          <h2>Analysis Result</h2>
+
+          <p>MRI analysis completed successfully</p>
+        </div>
+
+        <!-- ================= PREDICTION CARD ================= -->
+
+        <div class="prediction-card">
+          <div class="prediction-item">
+            <span class="result-label"> Predicted Class </span>
+
+            <span class="prediction-value"> {{ prediction }} </span>
+          </div>
+
+          <div class="prediction-item">
+            <span class="result-label"> Confidence </span>
+
+            <span class="confidence-value"> {{ confidence }}% </span>
+          </div>
+        </div>
+
+        <!-- ================= IMAGE RESULTS ================= -->
+
+        <div class="image-results">
+          <!-- ORIGINAL MRI -->
+
+          <div class="image-card">
+            <h3>Original MRI</h3>
+
+            <img
+              src="{{ url_for('static',
+                              filename='uploads/' + image_path) }}"
+              alt="Uploaded MRI"
+            />
+          </div>
+
+          <!-- GRAD CAM -->
+
+          <div class="image-card">
+            <h3>Grad-CAM Visualization</h3>
+
+            <img
+              src="{{ url_for('static',
+                              filename='uploads/' + gradcam_path) }}"
+              alt="Grad-CAM Result"
+            />
+          </div>
+        </div>
+
+        <!-- ================= EXPLANATION ================= -->
+
+        <div class="explanation-card">
+          <h3>🧠 Explainable AI – Grad-CAM</h3>
+
+          <p>
+            Grad-CAM highlights the important regions of the MRI image that
+            contributed to the model's prediction. This visualization helps make
+            the deep learning prediction more understandable and transparent.
+          </p>
+        </div>
+
+        <!-- ================= NEW ANALYSIS ================= -->
+
+        <div class="new-analysis">
+          <a href="/" class="new-analysis-btn"> ↻ Analyze Another MRI </a>
+        </div>
+      </section>
+
+      {% endif %}
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+      <p>Brain Tumor Detection using ResNet-50 & Explainable AI</p>
+
+      <p class="footer-small">Academic Project</p>
+    </footer>
+
+    <!-- ================= FILE NAME SCRIPT ================= -->
+
+    <script>
+      const fileInput = document.getElementById("mri_image");
+
+      const fileName = document.getElementById("file-name");
+
+      if (fileInput) {
+        fileInput.addEventListener("change", function () {
+          if (this.files.length > 0) {
+            fileName.textContent = "Selected: " + this.files[0].name;
+          } else {
+            fileName.textContent = "";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
